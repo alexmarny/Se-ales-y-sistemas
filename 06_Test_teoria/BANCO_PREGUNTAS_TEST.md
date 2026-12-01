@@ -72,11 +72,11 @@
 15. El **circuito de datos** está formado por:
     a) ETD + ETCD  b) ETCD + línea de transmisión  c) Línea + ETCD + controladores de comunicaciones  d) Solo la línea
 
-16. ¿Quién propuso la modulación PCM (1937) y quién publicó la teoría de la información (1948)?
-    a) Nyquist y Hartley  b) Reeves y Shannon  c) Baudot y Hamming  d) Shannon y Reeves
+16. Un enlace en el que varios dispositivos comparten el mismo canal, de modo que hay que repartir su capacidad, es un enlace:
+    a) Punto a punto  b) Multipunto o conmutado  c) Simplex  d) Dedicado
 
 ### Soluciones del Bloque 1
-1-b · 2-d (los componentes son mensaje, emisor, receptor, medio y protocolo) · 3-b · 4-c · 5-b · 6-b · 7-b · 8-b · 9-b · 10-b · 11-c · 12-a · 13-b · 14-b · 15-b (el enlace de datos es línea + ETCD + controladores) · 16-b
+1-b · 2-d (los componentes son mensaje, emisor, receptor, medio y protocolo) · 3-b · 4-c · 5-b · 6-b · 7-b · 8-b · 9-b · 10-b · 11-c · 12-a · 13-b · 14-b · 15-b (el enlace de datos es línea + ETCD + controladores) · 16-b (p. 9)
 
 ---
 
