@@ -255,7 +255,7 @@ Convención: H1 = `1_EjemplosBasicosTema4.pdf`, H2 = `2_Ejercicio_sistemas_PCM.p
   - a) Bloques: muestreador, cuantizador, codificador, decodificador, filtro (descripción breve).
   - b) Espectro de un único armónico en $\omega = \pm 20\pi$ rad/s. La figura del PDF no se lee bien en el texto extraído, así que no se fija aquí la escala exacta del eje.
   - c) $B = 20\pi/2\pi = 10$ Hz. $f_N = 2B = 20$ Hz (20 muestras/s).
-  - d) $f_s = 1.25 \cdot 20 = 25$ Hz; $T_s = 0.04$ s. Señal original: $T = 0.1$ s. Muestras: $x(0) = 0$; $x(0.04) = 5.8879$; $x(0.08) = -9.5106$.
+  - d) $f_s = 1.25 \cdot 20 = 25$ Hz; $T_s = 0.04$ s. Señal original: $T = 0.1$ s. Muestras: $x(0) = 0$; $x(0.04) = 5.8879$ (así aparece en el PDF; el valor exacto es $10\sin(0.8\pi) = 5.8779$, comprobado con MATLAB/Octave; la cuantización a 6 no cambia); $x(0.08) = -9.5106$.
   - Cuantización (paso 0.5, rango -10..10): $0 \to 0$; $5.8879 \to 6$; $-9.5106 \to -9.5$.
   - Niveles: $M = 41$ (de -10 a 10 con paso 0.5); se usan 64 por exceso, $64 = 2^m \Rightarrow m = 6$.
   - Códigos (6 bits): $0$ = nivel 20 = **010100**; $6$ = nivel 32 = **100000**; $-9.5$ = nivel 1 = **000001**.
