@@ -28,7 +28,7 @@ Convenciones de "Ejercicio" usadas abajo: "H1", "H2" = Hoja 1 y Hoja 2 (Series b
 - **Enunciado:** Señal periódica de periodo T con espectros de amplitud y fase (sólo frecuencias positivas). Amplitud: |c_n| = 5 en ω = 4π y |c_n| = 3 en ω = 8π. Fase: θ = 0 en 4π y θ = π/3 en 8π. Pide f(t).
 - **Conceptos:** serie trigonométrica desde espectro, lectura de módulo y fase.
 - **Resultado del material:** f(t) = (2/T)·5·cos(4πt) + (2/T)·3·cos(8πt + π/3).
-- **Incidencia (ver sección final):** con T = 0.5 (deducido de H1-E2), la expresión del material da amplitudes 20 y 12, no 5 y 3. Ver "Incidencias".
+- **Nota:** con T = 0,5 (ω₁ = 4π), las amplitudes son (2/T)·5 = 20 y (2/T)·3 = 12. No es la misma señal que la de H1-E2 (ver "Incidencias", punto 1).
 - **Dificultad:** baja. **Tiempo:** 10 min.
 
 ### H1 - Ejercicio 2
@@ -203,7 +203,7 @@ Convenciones de "Ejercicio" usadas abajo: "H1", "H2" = Hoja 1 y Hoja 2 (Series b
 
 ## INCIDENCIAS Y PUNTOS A VERIFICAR (revisar antes de usar como referencia)
 
-1. **H1-E1 vs H1-E2 (convención de amplitudes):** H1-E1 aplica (2/T)·5 y (2/T)·3 a los valores del espectro, lo que con T = 0.5 da amplitudes 20 y 12. H1-E2, con la misma señal invertida, da amplitudes 5 y 3 (|c_1| = 5T/2). Con la convención del curso, el espectro de H1-E1 debería leer |c_1| = 5T/2 = 1.25 y |c_2| = 3T/2 = 0.75, o bien la solución de H1-E1 debería ser f = 5cos + 3cos. Hay que confirmarlo con el profesor.
+1. **H1-E1 vs H1-E2 (revisado: no hay incoherencia):** son dos señales distintas que se parecen. H1-E1 da |c₁| = 5 y |c₂| = 3 en el espectro, así que las amplitudes son 20 y 12 (T = 0,5). H1-E2 da amplitudes 5 y 3, así que |c₁| = 5T/2 y |c₂| = 3T/2. Las dos soluciones son coherentes con la convención del curso. La lección es que |cₙ| no es la amplitud del armónico: la amplitud es (2/T)|cₙ|.
 2. **I1-E3 (figura y solución):** la solución supone tres pulsos contiguos de anchura 2τ (+, −, +) y T = 6τ. Si el tren se repite con periodo 6τ, los pulsos extremos de periodos consecutivos se tocan, y el dibujo no lo deja claro. Conviene comprobar el enunciado (¿hay hueco de 2τ?, ¿es T = 8τ?). Los c_n dependen de esta suposición.
 3. **H2-E1 (número de armónicos nulos):** el material menciona "un" armónico nulo cuando T/τ es entero; en realidad se anulan todos los múltiplos de T/τ (c_2, c_4, ... en H2-E1).
 4. **I1-E2 (nombre de la señal):** el texto dice "dientes de sierra" y la figura muestra triángulos alternados de base τ con T = 2τ. Son pulsos triangulares, no sierra.

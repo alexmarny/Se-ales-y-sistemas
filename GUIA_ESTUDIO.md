@@ -153,7 +153,7 @@ Escoge 10 de cada bloque. Corrígelo con la penalización por fallo que aplique 
    - La amplitud del armónico n es **(2/T)·|cₙ|** y el nivel de continua es **c₀/T**.
    - Para cos(ω₁t): c₁ = T/2.
    - Parseval: P = Σ |cₙ/T|².
-2. **[H1-E1] frente a [H1-E2]** parecen inconsistentes en las amplitudes por esta misma convención. Revisa cuál aplica el profesor.
+2. **[H1-E1] y [H1-E2] no son la misma señal**, aunque se parezcan. En H1-E1, |cₙ| = 5 y 3, así que las amplitudes son (2/T)·5 = 20 y 12. En H1-E2, las amplitudes son 5 y 3, así que |cₙ| = 5T/2 = 1,25 y 3T/2 = 0,75. Los dos son coherentes con la convención: **|cₙ| no es la amplitud**.
 3. **Tren de pulsos:** cuando T/τ es entero se anulan **todos** los múltiplos de T/τ, no solo un armónico.
 4. **Ancho de banda:** no siempre es 2π/τ. Si hay otro factor que se anula antes ([H2-E4], [I1-E3]), el AB es ese primer cero.
 5. **tema2_b, p. 12:** en la diapositiva el argumento del coseno aparece como |H|. Es una errata: la salida es A·|H(ω₁)|·cos(ω₁t + θ(ω₁)).
