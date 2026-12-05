@@ -9,10 +9,10 @@ La parte de MATLAB se aprueba por separado, así que hay que **escribir código 
 > ✅ Todas las soluciones se han ejecutado sin errores en GNU Octave 8.4, que es compatible con MATLAB. Los resultados numéricos coinciden con las soluciones oficiales. Las **gráficas no se han podido ver** porque el servidor donde se probaron no tiene pantalla. Ejecútalas tú en MATLAB y mira que salgan bien.
 
 > ⚠️ **Pregunta al profesor (o mira Studium):**
-> - ¿Se pueden usar en el examen las funciones de las prácticas (`espectro`, `inv_espectro`, `rectangular_c`, `redRC`, `cuantizar`, `codificar`, `decodificar`, `leeraudio`, `espectro_s`)?
+> - ¿Se pueden usar en el examen las funciones de las prácticas? Lo más probable es que sí, y que incluso pidan usarlas o modificarlas (la Sesión 2 pide modificar `rectangular.m`).
 > - ¿Se puede consultar la documentación o los apuntes?
 >
-> Esas funciones **no están en el repositorio**: descárgalas de Studium y guárdalas en `03_Practicas_MATLAB/codigo_practicas/`. Allí ya están `rectangular.m`, `rectangular_b.m` y tus ejercicios de las sesiones 1-2 (`Ej1A.m`, `Ej2.m`…), que estaban en el repositorio antes de limpiarlo.
+> Las funciones del profesor de las sesiones 2-5 están en [`03_Practicas_MATLAB/codigo_practicas/`](../03_Practicas_MATLAB/codigo_practicas/README.md), separadas por sesión y con sus firmas y trampas. **Practica cada ejercicio de las dos formas: con tu función y con la del profesor.**
 
 ---
 
