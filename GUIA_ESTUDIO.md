@@ -51,15 +51,17 @@ Son **unas 4,5-5 h al día** durante 16 días.
 | **Mar 1** | `tema1.pdf` completo. `tema2_a.pdf` pp. 1-16 (señales y complejos) | Comprueba que tienes MATLAB (licencia USAL o MATLAB Online) y descarga de Studium las funciones de prácticas. **M01** | P1-P16 |
 | **Mié 2** | `tema2_a` pp. 17-25 (serie de Fourier, espectros, AB). [H1-E3] [H1-E1] [H1-E2] [S1-E2] [S1-E1] | **M02** + leer la chuleta | P17-P27 + falladas de ayer |
 | **Jue 3** | `tema2_a` pp. 26-34 (tren de pulsos: deduce cₙ tú solo; Parseval). [S1-E3] [S1-E5] [S2-E1] [H2-E3] [H2-E2] | **M03** (función `serie_pulsos`) | P28-P33 + falladas |
-| **Vie 4** | [S1-E4] **[H2-E1]** [H2-E4] ([S2-E2] si da tiempo) | **M04** + **M05** | Falladas de P1-P33 |
-| **Sáb 5** | `tema2_a` pp. 35-51 (integral de Fourier y propiedades). [I1-E1] [I2-E1] | **M06** + **M07** | P34-P44 |
-| **Dom 6** | [I1-E2] [I1-E3]. Rehaz [H2-E1] sin mirar | **M08**. Rehaz **M03 sin mirar en 20 min** | Bloque 2 completo (P17-P44) |
+| **Vie 4** | *(movido al sábado: no se hizo)* | *(movido al sábado)* | Falladas de P1-P33 ✔️ |
+| **Sáb 5** | [S1-E4] **[H2-E1]** [H2-E4] (lo del viernes) + `tema2_a` pp. 35-51 (integral de Fourier y propiedades) | **M03** + **M04** + **M05** | P34-P44 + repetir P19 y P32 |
+| **Dom 6** | [I1-E1] [I2-E1] [I1-E2] [I1-E3] | **M06** + **M07** | Bloque 2 completo (P17-P44) |
+
+> **Reajuste del 5 de diciembre:** el viernes 4 no se pudo estudiar, así que lo del viernes pasa al sábado y lo del sábado al domingo. Del domingo se quitan "rehaz [H2-E1]" (se hace el sábado por primera vez) y "rehaz M03 sin mirar" (ya está en el minisimulacro del miércoles 9). **M08 pasa al lunes 7.** [S2-E2] queda como recortable. Desde el lunes 7, el calendario sigue igual.
 
 ### Semana 2: Sistemas, medios y comunicación digital
 
 | Día | 🧮 Teoría + problemas | 💻 MATLAB | 📝 Test |
 |---|---|---|---|
-| **Lun 7** | `tema2_b.pdf` completo. [Sist-B 1] [Sist-B 2] [Sist-B 3] [Sist-I 1] | Repasa el PDF de la Sesión 4 (G = F·H, `redRC`) | P45-P61 |
+| **Lun 7** | `tema2_b.pdf` completo. [Sist-B 1] [Sist-B 2] [Sist-B 3] [Sist-I 1] | **M08** (movido del domingo) + repasa el PDF de la Sesión 4 (G = F·H, `redRC`) | P45-P61 |
 | **Mar 8** | [Sist-B 4] [Sist-I 3] [Sist-I 4] | **M09** (RC) | Falladas P17-P61 |
 | **Mié 9** | **[Sist-I 2]** (90') + repaso de los Temas 2a y 2b | **M10** + 🕐 **minisimulacro MATLAB: M03 + M09 sin mirar, 45'** | 20 preguntas mezcladas P1-P61 |
 | **Jue 10** | **Tema 3** (`tema3_a` + `tema3_b`), un día casi solo de teoría: tablas de categorías, fibra, ACR. Ejemplos numéricos de dB | Si tienes las funciones oficiales, Sesión 4 Ej. 3 (filtrar audio). Si no, rehaz **M07** sin mirar | P62-P82 (**2 pasadas**) |
