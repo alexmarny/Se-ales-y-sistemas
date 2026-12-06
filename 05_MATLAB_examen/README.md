@@ -72,7 +72,8 @@ H = @(w) 1 ./ (1 + 1j*w/w0);
 
 ### Integrales numéricas y PCM
 ```matlab
-F = trapz(t, f.*exp(-1j*w0*t));        % integral de Fourier en una frecuencia w0
+[w, F] = espectro(t, f, P);            % integral de Fourier (función del profe; P = periodo o duración)
+F = trapz(t, f.*exp(-1j*w0*t));        % lo mismo en una sola ω0 (NO está en el temario: solo para comprobar)
 idx = round((x - vmin)/delta);         % nivel de cuantización
 xq  = vmin + idx*delta;                % valor cuantizado
 dec2bin(idx, m)                        % código binario de m bits
@@ -105,7 +106,7 @@ Intenta cada uno **sin mirar la solución**, con un límite de tiempo. Después 
 | **M04** | Sesión 2, Ej. 3 | Dibuja con `stem` el espectro en amplitud del tren (V = 4, τ = 1, 50 armónicos) para T = 2, 5 y 20 en la misma gráfica. Marca el AB = 2π/τ. ¿Qué cambia con T? | 15' |
 | **M05** | Sesión 2, Ej. 4 | Tren triangular con cₙ = Vτ·sinc²(ωₙτ/2), V = 5, τ = 2, T = 5, t ∈ [−10, 10], con 5, 10 y 50 armónicos. ¿Por qué converge más rápido que el rectangular? | 15' |
 | **M06** | Sesión 2 e-f, Sesión 3 1d | Forma compleja (n = −N..N) del tren (V = 4, τ = 1, T = 4), sin desplazar y retrasado t0 = 1. Dibuja las dos señales, \|cₙ\| y la fase. Demuestra numéricamente que el módulo no cambia | 20' |
-| **M07** | Sesión 3 | Calcula numéricamente con `trapz` la integral de Fourier de un pulso (V = 5, τ = 1) para ω ∈ [−6π, 6π] y compárala con la analítica Vτ·sinc(ωτ/2). Calcula F(0) y el AB | 20' |
+| **M07** | Sesión 3 | Calcula con `espectro(t, f, P)` (la función del profesor) la integral de Fourier de un pulso aislado (V = 5, τ = 1) y compárala con la analítica Vτ·sinc(ωτ/2) para ω ∈ [−6π, 6π]. Calcula F(0) y el AB. *Extra, fuera del temario:* hazlo también con `trapz` | 20' |
 | **M08** | Sesión 3, Ej. 2 | A partir de F(ω) = 5·sinc(ω/2), recupera f(t) con la integral inversa numérica y comprueba que es un pulso de altura 5 y ancho 1 | 15' |
 | **M09** | Sesión 4, Ej. 1 | Tren de pulsos (V = 2.5, τ = 1, T = 5, 50 armónicos) a través de un RC, H = 1/(1+jω/ω0), con ω0 = 4π/6, 4π y 100π. Para cada ω0, dibuja \|H\|, la fase, los espectros de entrada y salida y las señales en el tiempo. ¿En qué casos hay distorsión? | 30' |
 | **M10** | Sist. básicos, Ej. 4 / Sesión 4, Ej. 2 | x(t) = cos 2πt + 0.5 sen 6πt a través de un H por tramos (\|H\| = 0.5 si \|ω\| < 4π; 0.2 hasta 8π; 0 fuera; fase −ω/4). Calcula y(t) armónico a armónico y explica qué distorsiones hay | 20' |
