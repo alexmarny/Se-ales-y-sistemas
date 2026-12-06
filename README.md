@@ -12,5 +12,6 @@
 | [`04_Resumenes/`](04_Resumenes) | Resumen detallado de cada PDF: índice, fórmulas, ejemplos, ejercicios con dificultad y avisos sobre erratas |
 | [`05_MATLAB_examen/`](05_MATLAB_examen) | 💻 Chuleta de MATLAB + 14 ejercicios tipo examen con solución |
 | [`06_Test_teoria/`](06_Test_teoria) | 📝 Banco de 100 preguntas tipo test con soluciones |
+| [`07_Plan_diario/`](07_Plan_diario) | 📅 Plan detallado de cada día: enunciados, pistas y soluciones plegadas |
 
 > Los resúmenes se generaron automáticamente a partir de los PDFs. Lo marcado como "[cálculo mío]" o "derivado" no aparece en el material oficial; ante cualquier duda, manda el PDF.
