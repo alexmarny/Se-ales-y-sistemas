@@ -10,7 +10,7 @@
 | 3 | 🧮 **Sist-I 2** | Problema tipo examen completo (a-e) | ✅ (fallo: factor 5 en 0.05·ω₁) |
 | 4 | 📝 Test | 20 preguntas mezcladas de P1-P61 | ✅ **16/20** |
 | ➕ | 📝 Repaso de fórmulas | 12 preguntas sobre el formulario | ✅ **9/12** |
-| 5 | 💻 **M10** | Sist-B 4 en MATLAB | ⏳ Pendiente |
+| 5 | 💻 **M10** | Sist-B 4 en MATLAB | ✅ (hecho el jueves, con `Htramos.m`) |
 | 6 | 🕐 **Minisimulacro** | **M03 + M09 sin mirar**, 45' | ⏳ Pendiente |
 
 ---
