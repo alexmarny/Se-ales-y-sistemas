@@ -119,3 +119,11 @@ Las fórmulas siguen **la convención del material del curso**. Entre paréntesi
 | 3B4B | 3 bits → 4 binarios | → 0 | Sí | |
 
 **Asíncrona:** START + 8 bits de datos + paridad + 1-2 STOP, poco eficiente. **Síncrona:** bloques de unos 1500 B, con el reloj en la codificación (Manchester); más eficiente.
+
+### Tema 5: modulación (canales analógicos)
+- **AM / ASK / OOK:** s(t) = m(t)·cos(ωc t) → **S(ω) = ½[M(ω − ωc) + M(ω + ωc)]** (×A si la portadora tiene amplitud A). **El AB se duplica:** 2πB → 4πB
+- **cos A·cos B = ½[cos(B − A) + cos(B + A)]** · **cos²A = ½[1 + cos 2A]**
+- **Demodulación síncrona:** × cos(ωc t) **igual y en fase** → ½f(t) + parte en 2ωc → paso bajo → ×2. Sincronismo: portadora piloto o PLL
+- **Envolvente:** no lineal + paso bajo, barata; **no sirve para FSK ni PSK**
+- ASK: amplitud · OOK: 0 = sin portadora · FSK: frecuencia · PSK: fase (BPSK 0°/180°; DPSK respecto al símbolo anterior) · **QAM:** dos portadoras a 90°; 16-QAM = 4 bits/símbolo
+- λ = c/f (antena ∝ λ) · FM: 88-108 MHz, 100 canales de 180 kHz + 20 kHz de guarda · TV: 8 MHz por canal

@@ -5,7 +5,7 @@
 | Parte | Qué evalúa | Material de preparación |
 |---|---|---|
 | 💻 **MATLAB** | Programar señales, series y transformadas de Fourier, sistemas y PCM | [`05_MATLAB_examen/`](05_MATLAB_examen): chuleta + 14 ejercicios con solución |
-| 📝 **Test de teoría** | Conceptos de los 4 temas, prácticas y seminario | [`06_Test_teoria/`](06_Test_teoria): 100 preguntas con soluciones |
+| 📝 **Test de teoría** | Conceptos de los 5 temas, prácticas y seminario | [`06_Test_teoria/`](06_Test_teoria): 112 preguntas con soluciones |
 | 🧮 **Problemas** | Fourier, sistemas, muestreo y PCM | [`02_Ejercicios/`](02_Ejercicios) + [`FORMULARIO.md`](FORMULARIO.md) |
 
 Como hay que aprobar las tres, **ninguna parte puede quedarse para el final**. Por eso **todos los días** tienen los tres bloques:
@@ -32,6 +32,7 @@ Son **unas 4,5-5 h al día** durante 16 días.
 | Tema 3: Medios de transmisión | ⭐ (dB, ACR, fibra) | ⭐⭐⭐ | – |
 | Tema 4a/b: Muestreo, PCM, velocidades, capacidad | ⭐⭐⭐ | ⭐⭐ | ⭐⭐ (sesión 5) |
 | Tema 4c/d: Codificación de línea | ⭐ (dibujos) | ⭐⭐⭐ | – |
+| Tema 5: Canales analógicos (modulación, FDM) | ⭐⭐ (espectros al modular y demodular) | ⭐⭐ | – |
 | Seminario de audio | – | ⭐ | ⭐ (espectrograma) |
 
 **Conclusiones:**
@@ -67,7 +68,9 @@ Son **unas 4,5-5 h al día** durante 16 días.
 | **Jue 10** | **Tema 3** (`tema3_a` + `tema3_b`), un día casi solo de teoría: tablas de categorías, fibra, ACR. Ejemplos numéricos de dB | Si tienes las funciones oficiales, Sesión 4 Ej. 3 (filtrar audio). Si no, rehaz **M07** sin mirar | P62-P82 (**2 pasadas**) |
 | **Vie 11** | `tema4_a` (Nyquist, TDM, PCM, cuantización). [Mues-1] [Mues-2] [Mues-3] **[PCM-I 1]** | **M11** (PCM) | P83-P91 + falladas del Tema 3 |
 | **Sáb 12** | `tema4_b` (baudios, bps, Nyquist/Shannon, sincronización). **[PCM-I 3]** **[PCM-I 2]** | **M12** + **M13** | P92-P96 + falladas |
-| **Dom 13** | `tema4_c` + `tema4_d` (códigos de línea: dibuja 101100 en cada uno). [PCM-H] | **M14** + PDF de la Sesión 5 | P97-P100 + preguntas de respuesta corta |
+| **Dom 13** | `tema4_c` + `tema4_d` (códigos de línea: dibuja 101100 en cada uno). **Tema 5** (`tema5_a`, 40') + **[CA-1] [CA-2]** | **M14** + PDF de la Sesión 5 | P97-P112 + preguntas de respuesta corta |
+
+> **Reajuste del 13 de diciembre:** se añade el **Tema 5** (canales analógicos: ASK/FSK/PSK/QAM, AM, FDM y demodulación), que no estaba en el material. Entra el domingo 13 y, para hacerle hueco, **[PCM-H] y los detalles de USB y Ethernet de `tema4_d` salen del domingo** (ya eran los últimos recortables). **[CA-3]** entra en el simulacro del lunes. Si existe `tema5_b` (o un Tema 6), falta añadirlo.
 
 ### Recta final
 
@@ -126,6 +129,13 @@ Son **unas 4,5-5 h al día** durante 16 días.
 | PCM-I 3 | ídem | Binario frente a cuaternario (comprobado: **M13**) | Media | ✅ | 🔴 |
 | PCM-H | `2_Ejercicio_sistemas_PCM` | Diseño ternario con dibujo de las etapas | Media-alta | ⚠️ | 🟡 |
 
+### Canales analógicos (Tema 5): `02_Ejercicios/Tema5_Canales_analogicos/`
+| ID | PDF | Qué practica | Dif. | Sol. | |
+|---|---|---|---|---|---|
+| CA-1 | `1_Ejercicios_CanalesAnalogicos` | AM y demodulación con portadora desincronizada 1 Hz | Media | ✅ | 🔴 |
+| CA-2 | ídem | FDM de 2 señales y receptor | Media | ✅ | 🔴 |
+| CA-3 | ídem | FDM con solape y receptor pasa banda | Media-alta | ⚠️ resuelto en el resumen | 🔴 |
+
 ---
 
 ## 4. Simulacro del lunes 14
@@ -140,12 +150,13 @@ Hazlo **en el orden del examen real**, si lo sabes, con tiempo cerrado y sin apu
 ### 📝 Test (40'): 50 preguntas al azar del banco
 Escoge 10 de cada bloque. Corrígelo con la penalización por fallo que aplique el profesor, si la hay.
 
-### 🧮 Problemas (2 h): rehazlos sin mirar
+### 🧮 Problemas (2 h 25'): rehazlos sin mirar
 1. **[H2-E1]**, tren de pulsos completo (30')
 2. **[I2-E1]**, triángulo con la propiedad de la derivada (20')
 3. **[Sist-I 4]**, apartados b, c, f y g (35')
 4. **[PCM-I 3]** (20')
 5. Dibuja 1011001 en NRZ polar, AMI, Manchester y Manchester diferencial (15')
+6. **[CA-3]**, FDM con solape: espectros de cada etapa y receptor (25')
 
 ---
 
@@ -195,7 +206,7 @@ Escoge 10 de cada bloque. Corrígelo con la penalización por fallo que aplique 
 03_Practicas_MATLAB/  Enunciados de las sesiones 1-5 + codigo_practicas/ (tus .m)
 04_Resumenes/         Resumen detallado de cada PDF
 05_MATLAB_examen/     Chuleta + 14 ejercicios tipo examen con solución
-06_Test_teoria/       Banco de 100 preguntas tipo test con soluciones
+06_Test_teoria/       Banco de 112 preguntas tipo test con soluciones
 FORMULARIO.md         Todas las fórmulas
 GUIA_ESTUDIO.md       Esta guía
 ```
