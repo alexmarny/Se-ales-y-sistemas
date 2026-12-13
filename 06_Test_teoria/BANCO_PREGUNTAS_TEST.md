@@ -1,6 +1,6 @@
 # Banco de preguntas tipo test: Señales y Sistemas
 
-112 preguntas escritas a partir de los apuntes del curso (no son preguntas oficiales de examen). Cada bloque tiene las **soluciones al final**, con una breve justificación y la página de los apuntes donde se explica.
+120 preguntas escritas a partir de los apuntes del curso (no son preguntas oficiales de examen). Cada bloque tiene las **soluciones al final**, con una breve justificación y la página de los apuntes donde se explica.
 
 **Cómo usarlo:**
 1. Haz el bloque del tema que hayas estudiado ese día, sin mirar las soluciones.
@@ -469,6 +469,37 @@
 
 ### Soluciones del Bloque 6
 101-b (CODEC = canal digital, banda base) · 102-c · 103-c (en ASK general, amplitud baja) · 104-b · 105-b (4×4 = 16 = 2⁴) · 106-b · 107-b (se duplica) · 108-b (desplazamiento en frecuencia) · 109-b · 110-b (soluciones: portadora piloto o PLL) · 111-b · 112-b (Ej. 1 de canales analógicos)
+
+---
+
+## Bloque 7: Tema 6, Seminario de audio (`Seminario_Audio_SyS-2025.pdf`)
+
+113. Las señales musicales se analizan con la STFT (espectrograma) en vez de con una sola transformada de Fourier porque:
+     a) Son periódicas  b) Son no estacionarias: su contenido en frecuencia cambia con el tiempo  c) No tienen fase  d) Son digitales
+
+114. La **fuga espectral** (leakage) aparece porque:
+     a) La DFT trata el fragmento como periódico y hay discontinuidades en los extremos  b) Se muestrea por encima de Nyquist  c) Hay ruido de cuantización  d) La señal es par
+
+115. Para reducir la fuga espectral se usa:
+     a) Una ventana rectangular más corta  b) Una ventana que atenúa los extremos, como Hamming  c) Más bits por muestra  d) Un filtro paso alto
+
+116. Según el **compromiso de Gabor**, una ventana **corta** da:
+     a) Buena resolución en frecuencia y mala en tiempo  b) Buena resolución en tiempo y mala en frecuencia  c) Buena resolución en las dos  d) Mala en las dos
+
+117. El solapamiento recomendado entre ventanas de la STFT es:
+     a) 0 %  b) Al menos el 50 %  c) Exactamente el 10 %  d) 100 %
+
+118. Para caracterizar un sistema (por ejemplo, la acústica de una sala) se usa un impulso porque:
+     a) Su espectro es plano: excita todas las frecuencias por igual  b) Tiene una sola frecuencia  c) No tiene energía  d) Es periódico
+
+119. En la recuperación de audio por **huella digital**, la huella se forma con:
+     a) Los metadatos del archivo  b) Una constelación de picos locales del espectrograma, robusta al ruido y a la compresión  c) La forma de onda completa  d) La componente continua
+
+120. Un chirp que sube de 220 a 880 Hz se ve en el espectrograma como:
+     a) Una línea horizontal  b) Una línea que sube con el tiempo  c) Un punto  d) Una línea vertical
+
+### Soluciones del Bloque 7
+113-b · 114-a · 115-b (la rectangular es la que tiene más fuga) · 116-b (ventana larga: al revés) · 117-b · 118-a · 119-b · 120-b
 
 ---
 
