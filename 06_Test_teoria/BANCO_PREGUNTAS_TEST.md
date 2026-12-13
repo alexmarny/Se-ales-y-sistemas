@@ -1,6 +1,6 @@
 # Banco de preguntas tipo test: Señales y Sistemas
 
-100 preguntas escritas a partir de los apuntes del curso (no son preguntas oficiales de examen). Cada bloque tiene las **soluciones al final**, con una breve justificación y la página de los apuntes donde se explica.
+112 preguntas escritas a partir de los apuntes del curso (no son preguntas oficiales de examen). Cada bloque tiene las **soluciones al final**, con una breve justificación y la página de los apuntes donde se explica.
 
 **Cómo usarlo:**
 1. Haz el bloque del tema que hayas estudiado ese día, sin mirar las soluciones.
@@ -426,7 +426,54 @@
 
 ---
 
+## Bloque 6: Tema 5, Canales analógicos y modulación (`tema5_a`)
+
+101. El equipo que adapta los datos a un **canal analógico** (transmisión en banda ancha) es:
+     a) Un CODEC  b) Un MODEM  c) Un multiplexor TDM  d) Un repetidor
+
+102. En **FSK** se varía:
+     a) La amplitud  b) La fase  c) La frecuencia  d) La amplitud de dos portadoras en cuadratura
+
+103. En **OOK**, el "0" se transmite:
+     a) Con amplitud baja  b) Con desfase de 180°  c) Suprimiendo la portadora  d) Con otra frecuencia
+
+104. En **DPSK**, la fase de cada símbolo se mide respecto a:
+     a) La portadora de referencia  b) La fase del símbolo anterior  c) 0° siempre  d) La envolvente
+
+105. **16-QAM** transmite por símbolo:
+     a) 2 bits  b) 4 bits  c) 16 bits  d) 8 bits
+
+106. QAM consiste en:
+     a) Modular en frecuencia dos portadoras
+     b) Modular en amplitud dos portadoras desfasadas 90° (combina ASK y PSK)
+     c) Una sola portadora con 16 frecuencias
+     d) Codificación de línea multinivel
+
+107. Si una señal de ancho de banda 2πB se modula en amplitud con una portadora ωc, el ancho de banda de la señal modulada es:
+     a) 2πB  b) 4πB  c) ωc  d) πB
+
+108. El espectro de $f(t)\cos(\omega_c t)$ es:
+     a) $F(\omega)\cdot\cos\omega_c$  b) $\tfrac12[F(\omega-\omega_c)+F(\omega+\omega_c)]$  c) $F(\omega-\omega_c)$  d) $2F(\omega)$
+
+109. Una ventaja de usar portadoras de **alta frecuencia** es:
+     a) Más λ y antenas mayores  b) Antenas más pequeñas (λ = c/f) y posibilidad de FDM  c) Menos ancho de banda disponible  d) No hace falta demodular
+
+110. En la **demodulación síncrona** la portadora local debe:
+     a) Tener el doble de frecuencia  b) Tener la misma frecuencia y estar en fase con la del emisor  c) Ser una onda cuadrada  d) No importa
+
+111. La **detección de envolvente**:
+     a) Sirve para FSK y PSK  b) Es simple y barata, pero no sirve para FSK ni PSK  c) Necesita PLL  d) Necesita portadora piloto
+
+112. Si el receptor multiplica por $\cos(2\pi1321t)$ una señal modulada con $\cos(2\pi1320t)$:
+     a) Se recupera la señal perfectamente  b) Aparecen copias en ±1 Hz que se solapan y no se recupera la señal  c) Solo cambia la amplitud  d) Se recupera con un paso alto
+
+### Soluciones del Bloque 6
+101-b (CODEC = canal digital, banda base) · 102-c · 103-c (en ASK general, amplitud baja) · 104-b · 105-b (4×4 = 16 = 2⁴) · 106-b · 107-b (se duplica) · 108-b (desplazamiento en frecuencia) · 109-b · 110-b (soluciones: portadora piloto o PLL) · 111-b · 112-b (Ej. 1 de canales analógicos)
+
+---
+
 ### Más preguntas para repasar de memoria (respuesta corta)
+- Tema 5: ¿cuándo hace falta modular? (4 casos). ¿Qué diferencia hay entre MODEM y CODEC, y entre banda ancha y banda base? ¿Qué hacen la portadora piloto y el PLL?
 - Ventajas de la fibra frente al cobre (5).
 - Ventajas e inconvenientes de: unipolar NRZ, polar NRZ, AMI, polar RZ, Manchester, multinivel, 4B3T, 3B4B.
 - ¿Por qué la componente continua es indeseable? Consume potencia, no aporta información y exige conexión directa.
