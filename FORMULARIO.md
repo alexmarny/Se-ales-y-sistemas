@@ -60,11 +60,11 @@ Las fórmulas siguen **la convención del material del curso**. Entre paréntesi
 - **G(ω) = H(ω) · F(ω)** · H(ω) = |H|e^{jθ(ω)} · |H| par, θ impar
 - **Respuesta a una senoide:** A cos(ω₁t) → **A|H(ω₁)| cos(ω₁t + θ(ω₁))** (a cada armónico por separado, y se suma)
 - **Señal periódica:** **c'ₙ = cₙ · H(ωₙ)** → |c'ₙ| = |cₙ||H(ωₙ)|, θ'ₙ = θₙ + θ(ωₙ)
-- **Red RC:** H(ω) = 1/(1 + jωRC) = 1/(1 + jω/ω₀), ω₀ = 1/RC · |H(ω₀)| = 0,707 (−3 dB)
+- **Red RC:** H(ω) = 1/(1 + jωRC) = 1/(1 + jω/ω₀), ω₀ = 1/RC · **|H| = 1/√(1 + (ω/ω₀)²)**, **θ = −arctan(ω/ω₀)** (no lineal) · |H(ω₀)| = 0,707 (−3 dB). H depende solo del sistema, no de la entrada
 - **Sin distorsión:** |H| = K constante y θ(ω) = −ωt₀ (fase lineal) → g(t) = K f(t − t₀). **Retardo t₀ = −θ(ω)/ω**
 - **Distorsión de atenuación:** |H| distinto para cada armónico de la señal. **Distorsión de retardo o fase:** θ no lineal (cada armónico con un t₀ distinto)
 - Si el AB de la señal es mucho menor que el del sistema, hay poca distorsión. Si el AB de la señal es mayor que el del sistema, la salida sale fuertemente distorsionada
-- **dB:** 10·log₁₀(P₁/P₂) · dBm = 10·log(P/1 mW) · dBW = 10·log(P/1 W) · ganancia en amplitud 20·log₁₀|H|
+- **dB:** 10·log₁₀(P₁/P₂) · dBm = 10·log(P/1 mW) → **P(mW) = 10^(dBm/10)** (0 dBm = 1 mW, 10 dBm = 10 mW, 20 dBm = 100 mW) · dBW = 10·log(P/1 W) · ganancia en amplitud 20·log₁₀|H|
 - Canal binario ideal: C = 2W
 
 ---
@@ -93,6 +93,7 @@ Las fórmulas siguen **la convención del material del curso**. Entre paréntesi
 - **Niveles:** M = (máx − mín)/Δ + 1, **redondeado por exceso a una potencia de n**
 - **M = nᵐ** (n = estados por pulso: 2 binario, 3 ternario, 4 cuaternario; m = pulsos por muestra)
 - **Duración del pulso: τ = T_s/(m·N)** · AB de la señal codificada ≈ 1/τ
+- **Capacidad del PCM/TDM: C = (m·N)·log₂n·f_s** (el log, **solo de n**) = log₂n/τ
 - **S/N de cuantización (apuntes): (S/N)_dB = 4,8 + 20·log₁₀ M**
 - Ejemplo de los apuntes: 10 canales, f_c = 8 kHz → T = 125 µs, τ = 12,5 µs (PAM: 80 kHz); 8 niveles → 3 bits → 4,2 µs → unos 240 kHz
 
@@ -127,3 +128,24 @@ Las fórmulas siguen **la convención del material del curso**. Entre paréntesi
 - **Envolvente:** no lineal + paso bajo, barata; **no sirve para FSK ni PSK**
 - ASK: amplitud · OOK: 0 = sin portadora · FSK: frecuencia · PSK: fase (BPSK 0°/180°; DPSK respecto al símbolo anterior) · **QAM:** dos portadoras a 90°; 16-QAM = 4 bits/símbolo
 - λ = c/f (antena ∝ λ) · FM: 88-108 MHz, 100 canales de 180 kHz + 20 kHz de guarda · TV: 8 MHz por canal
+
+---
+
+## Tema 6: Seminario de audio
+- Señal **no estacionaria** (música, voz) → **STFT/espectrograma**: Fourier por ventanas de longitud L, solapadas **al menos el 50 %**
+- **Fuga espectral:** la ventana rectangular corta de golpe → discontinuidades → lóbulos laterales altos (sinc). **Hamming** atenúa los extremos → menos fuga
+- **Gabor:** ventana **corta** → buena resolución en **tiempo**, mala en frecuencia; ventana **larga** → al revés
+- Impulso → espectro plano (excita todas las frecuencias) · Huella digital = constelación de picos del espectrograma · Chirp ascendente = línea que sube
+
+---
+
+## ⚠️ Lo que más se falla (repásalo antes de entrar)
+- **Paréntesis:** `f = w/(2*pi)` · `tau = Ts/(m*N)` · `M = (vmax - vmin)/delta + 1` · comparación entre paréntesis: `V*(abs(t) <= tau/2)`
+- **Síntesis:** en la exponencial va **t**; t₀ solo dentro de cₙ (e^{−jωₙt₀}). Inicializa antes de acumular y el 1/T fuera del bucle. `zeros(1, 2*m+1)`. Funciones locales **al final**
+- **Manchester polar:** **el 1 sube (−/+), el 0 baja (+/−)**; cada casilla, un + y un −. **AMI = bipolar NRZ**
+- **±A con la misma portadora = PSK** (no ASK). F_OOK = (A/2)[F(ω−ωc) + F(ω+ωc)]
+- **Conmutación:** circuitos = camino dedicado · mensajes = cada nodo almacena el mensaje entero · paquetes = trozos por rutas distintas
+- **Asíncrona** = START + datos + paridad + STOP por carácter · **Síncrona** = bloques con STX/ETX
+- Cifrado y compresión = **presentación** · 16-QAM = **4 bits** · AB del cable: **ACR-N = 0 dB** · dBm respecto a **1 mW**
+- **RC:** distorsión de **atenuación y de fase** (−arctan no es lineal)
+- **FDM:** altura de la copia = factor × altura original · bandas de dónde a dónde, con unidades · sigue la señal etapa por etapa · **el solape no se arregla en el receptor**
