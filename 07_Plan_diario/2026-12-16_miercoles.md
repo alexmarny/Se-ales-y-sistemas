@@ -16,6 +16,7 @@
 *(se rellena al terminar cada bloque)*
 - **Empieza a las 18:56.**
 - **Bloque 0 ✅ (19:30):** formulario reescrito en LaTeX (sin `\,` ni `/` dentro de las fórmulas, que rompían el visor) y leído.
+- **E1 ✅:** cₙ = 2·sen(nπ/4)/(nπ/4) (⚠️ sin simplificar a 8·sen(nπ/4)/(nπ)), c₀ = 2, continua 0,5, AB 2π rad/s = 1 Hz, n múltiplos de 4, c₂ = 4/π, A₂ = 2/π. ⚠️ Escribió «w2 = 2π/4 = π/2» (ω₂ = π; π/2 es el argumento ω₂τ/2). ⚠️ No explicó bien por qué c₂ ≠ A₂ (la amplitud junta n y −n, ×2, y lleva el 1/T).
 
 ---
 
