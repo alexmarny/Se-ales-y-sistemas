@@ -1,119 +1,162 @@
 # Formulario: Señales y Sistemas
 
-Las fórmulas siguen **la convención del material del curso**. Entre paréntesis aparece dónde está cada una en los apuntes.
+Las fórmulas siguen **la convención del material del curso**.
 
 ---
 
 ## Tema 2a: Señales y Fourier
 
-**Senoide:** f = 1/T · ω = 2πf = 2π/T · λ = v/f
+**Senoide:** $f = \dfrac{1}{T}$ · $\omega = 2\pi f = \dfrac{2\pi}{T}$ · $\lambda = \dfrac{v}{f}$
 
-**Complejos:** z = a + jb = |z|e^{jθ} · |z| = √(a²+b²) · θ = arctan(b/a), sumando ±π si a < 0 · e^{jx} = cos x + j sen x · cos x = (e^{jx}+e^{−jx})/2 · sen x = (e^{jx}−e^{−jx})/(2j)
+**Complejos:**
 
-### Serie de Fourier (señales periódicas, T)
-- ωₙ = 2πn/T (separación entre armónicos: 2π/T)
-- **Compleja:** f(t) = (1/T) Σₙ cₙ e^{jωₙt}, con **cₙ = ∫_{−T/2}^{T/2} f(t) e^{−jωₙt} dt** (¡sin 1/T!)
-- **Trigonométrica:** f(t) = a₀/T + (2/T) Σ (aₙ cos ωₙt + bₙ sen ωₙt), con aₙ = ∫ f cos ωₙt dt y bₙ = ∫ f sen ωₙt dt
-- **Solo cosenos:** f(t) = c₀/T + (2/T) Σ |cₙ| cos(ωₙt + θₙ), con **cₙ = aₙ − jbₙ = |cₙ|e^{jθₙ}**
-- **Amplitud del armónico n = (2/T)|cₙ|** · **Continua = c₀/T** · c₀ = área de un periodo
-- cos ω₁t → c₁ = c₋₁ = T/2 · sen ω₁t → c₁ = −jT/2, c₋₁ = +jT/2 · A cos(ω₁t+θ) → c₁ = (AT/2)e^{jθ}
-- Señal real: |cₙ| par y θₙ impar (c₋ₙ = cₙ*)
-- **Parseval (potencia media):** P = Σₙ |cₙ/T|²
+$$z = a + jb = \lvert z\rvert e^{j\theta}, \qquad \lvert z\rvert = \sqrt{a^2+b^2}, \qquad \theta = \arctan\frac{b}{a}\ \ (\pm\pi \text{ si } a<0)$$
 
-### Tren de pulsos rectangulares (V, τ, T, centrado)
-- **cₙ = Vτ · sen(ωₙτ/2)/(ωₙτ/2) = Vτ · sinc(ωₙτ/2)** · c₀ = Vτ · continua = Vτ/T
-- **Ancho de banda (primer cero): ω_AB = 2π/τ rad/s, f_AB = 1/τ Hz**
-- Si T/τ = k es entero, se anulan los armónicos n = k, 2k, 3k…
-- τ pequeño da AB grande (relación inversa). T grande hace los armónicos más juntos (tiende a continuo)
-- Fase: 0 si cₙ > 0 y ±π si cₙ < 0
-- **Tren triangular (base 2τ):** cₙ = Vτ · sinc²(ωₙτ/2)
+$$e^{jx} = \cos x + j\,\mathrm{sen}\,x, \qquad \cos x = \frac{e^{jx}+e^{-jx}}{2}, \qquad \mathrm{sen}\,x = \frac{e^{jx}-e^{-jx}}{2j}$$
+
+### Serie de Fourier (señales periódicas, periodo $T$)
+
+- $\omega_n = \dfrac{2\pi n}{T}$ (separación entre armónicos: $2\pi/T$)
+- **Compleja** (¡$c_n$ sin $1/T$!):
+
+$$f(t) = \frac{1}{T}\sum_{n=-\infty}^{\infty} c_n\, e^{j\omega_n t}, \qquad \boxed{c_n = \int_{-T/2}^{T/2} f(t)\, e^{-j\omega_n t}\, dt}$$
+
+- **Trigonométrica:**
+
+$$f(t) = \frac{a_0}{T} + \frac{2}{T}\sum_{n=1}^{\infty}\left(a_n\cos\omega_n t + b_n\,\mathrm{sen}\,\omega_n t\right), \qquad a_n = \int_T f\cos\omega_n t\,dt, \quad b_n = \int_T f\,\mathrm{sen}\,\omega_n t\,dt$$
+
+- **Solo cosenos:**
+
+$$f(t) = \frac{c_0}{T} + \frac{2}{T}\sum_{n=1}^{\infty}\lvert c_n\rvert\cos(\omega_n t + \theta_n), \qquad c_n = a_n - j b_n = \lvert c_n\rvert e^{j\theta_n}$$
+
+- **Amplitud del armónico $n$ $= \dfrac{2}{T}\lvert c_n\rvert$** · **Continua $= \dfrac{c_0}{T}$** · $c_0$ = área de un periodo
+- $\cos\omega_1 t \Rightarrow c_1 = c_{-1} = \dfrac{T}{2}$ · $\mathrm{sen}\,\omega_1 t \Rightarrow c_1 = -j\dfrac{T}{2},\ c_{-1} = +j\dfrac{T}{2}$ · $A\cos(\omega_1 t+\theta) \Rightarrow c_1 = \dfrac{AT}{2}e^{j\theta}$
+- Señal real: $\lvert c_n\rvert$ par y $\theta_n$ impar ($c_{-n} = \overline{c_n}$)
+- **Parseval (potencia media):**
+
+$$P = \sum_{n=-\infty}^{\infty}\left\lvert\frac{c_n}{T}\right\rvert^2$$
+
+### Tren de pulsos rectangulares ($V$, $\tau$, $T$, centrado)
+
+$$\boxed{c_n = V\tau\,\frac{\mathrm{sen}(\omega_n\tau/2)}{\omega_n\tau/2} = V\tau\,\mathrm{sinc}\!\left(\frac{\omega_n\tau}{2}\right)}, \qquad c_0 = V\tau, \qquad \text{continua} = \frac{V\tau}{T}$$
+
+- **Ancho de banda (primer cero):** $\omega_{AB} = \dfrac{2\pi}{\tau}$ rad/s, $f_{AB} = \dfrac{1}{\tau}$ Hz
+- Si $T/\tau = k$ es entero, se anulan los armónicos $n = k, 2k, 3k, \dots$
+- $\tau$ pequeño → AB grande (relación inversa). $T$ grande → armónicos más juntos (tiende a continuo)
+- Fase: $0$ si $c_n > 0$ y $\pm\pi$ si $c_n < 0$
+- **Tren triangular (base $2\tau$):** $c_n = V\tau\,\mathrm{sinc}^2\!\left(\dfrac{\omega_n\tau}{2}\right)$
 
 ### Ancho de banda
-- **Criterio 1:** de 0 al primer cero del espectro (o de la envolvente). Si nunca se anula, hasta la caída a la mitad de potencia (|H| = 0,707)
-- **Criterio 2 (banda limitada):** f_máx − f_mín
+
+- **Criterio 1:** de $0$ al primer cero del espectro (o de la envolvente). Si nunca se anula, hasta la mitad de potencia ($\lvert H\rvert = 0{,}707$)
+- **Criterio 2 (banda limitada):** $f_{\max} - f_{\min}$
 
 ### Integral (transformada) de Fourier
-- **F(ω) = ∫_{−∞}^{∞} f(t) e^{−jωt} dt** · f(t) = (1/2π) ∫ F(ω) e^{jωt} dω
-- **Pulso rectangular (V, τ):** F(ω) = Vτ · sen(ωτ/2)/(ωτ/2) · F(0) = Vτ = área · ω_AB = 2π/τ
-- **Triángulo (base −τ…τ, pico V):** F(ω) = Vτ · [sen(ωτ/2)/(ωτ/2)]²
-- Pulso cosenoidal: F = (2Vτ/π) · cos(ωτ/2)/(1 − (ωτ/π)²) · Gaussiana V e^{−t²/2τ²} → √(2π) Vτ e^{−τ²ω²/2}
-- **Atajo:** F(ω) = cₙ de la versión periódica cambiando ωₙ por ω
 
-| Propiedad | f(t) | F(ω) |
+$$\boxed{F(\omega) = \int_{-\infty}^{\infty} f(t)\,e^{-j\omega t}\,dt}, \qquad f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\,e^{j\omega t}\,d\omega$$
+
+- **Pulso rectangular ($V$, $\tau$):** $F(\omega) = V\tau\,\dfrac{\mathrm{sen}(\omega\tau/2)}{\omega\tau/2}$ · $F(0) = V\tau$ = área · $\omega_{AB} = \dfrac{2\pi}{\tau}$
+- **Triángulo (base $-\tau \dots \tau$, pico $V$):** $F(\omega) = V\tau\left[\dfrac{\mathrm{sen}(\omega\tau/2)}{\omega\tau/2}\right]^2$
+- **Pulso cosenoidal:** $F(\omega) = \dfrac{2V\tau}{\pi}\cdot\dfrac{\cos(\omega\tau/2)}{1 - (\omega\tau/\pi)^2}$
+- **Gaussiana:** $V e^{-t^2/2\tau^2} \;\longrightarrow\; \sqrt{2\pi}\,V\tau\,e^{-\tau^2\omega^2/2}$
+- **Atajo:** $F(\omega)$ = el $c_n$ de la versión periódica cambiando $\omega_n$ por $\omega$
+
+| Propiedad | $f(t)$ | $F(\omega)$ |
 |---|---|---|
-| Linealidad | a f₁ + b f₂ | a F₁ + b F₂ |
-| Escalado | f(t/a) | a F(aω) |
-| Derivada | df/dt | jω F(ω) |
-| Integral | ∫ f dt | F(ω)/(jω) |
-| Desplazamiento en el tiempo | f(t − t₀) | e^{−jωt₀} F(ω) |
-| Desplazamiento en frecuencia | f(t) e^{jω₀t} | F(ω − ω₀) |
-| Modulación | f(t) cos ω₀t | [F(ω−ω₀) + F(ω+ω₀)]/2 |
+| Linealidad | $a f_1 + b f_2$ | $a F_1 + b F_2$ |
+| Escalado | $f(t/a)$ | $a\,F(a\omega)$ |
+| Derivada | $\dfrac{df}{dt}$ | $j\omega\,F(\omega)$ |
+| Integral | $\displaystyle\int f\,dt$ | $\dfrac{F(\omega)}{j\omega}$ |
+| Desplazamiento en el tiempo | $f(t - t_0)$ | $e^{-j\omega t_0}\,F(\omega)$ |
+| Desplazamiento en frecuencia | $f(t)\,e^{j\omega_0 t}$ | $F(\omega - \omega_0)$ |
+| Modulación | $f(t)\cos\omega_0 t$ | $\tfrac12\left[F(\omega-\omega_0) + F(\omega+\omega_0)\right]$ |
 
-- f par → F real y par · f impar → F imaginaria pura e impar · |F| siempre par y θ siempre impar
-- F(0) = ∫ f dt (área; el área negativa resta)
-- Para series vale lo mismo cambiando ω por ωₙ
+- $f$ par → $F$ real y par · $f$ impar → $F$ imaginaria pura e impar · $\lvert F\rvert$ siempre par y $\theta$ siempre impar
+- $F(0) = \int f\,dt$ (área; el área negativa resta)
+- Para series vale lo mismo cambiando $\omega$ por $\omega_n$
 
 ---
 
 ## Tema 2b: Sistemas lineales e invariantes
 
-- **G(ω) = H(ω) · F(ω)** · H(ω) = |H|e^{jθ(ω)} · |H| par, θ impar
-- **Respuesta a una senoide:** A cos(ω₁t) → **A|H(ω₁)| cos(ω₁t + θ(ω₁))** (a cada armónico por separado, y se suma)
-- **Señal periódica:** **c'ₙ = cₙ · H(ωₙ)** → |c'ₙ| = |cₙ||H(ωₙ)|, θ'ₙ = θₙ + θ(ωₙ)
-- **Red RC:** H(ω) = 1/(1 + jωRC) = 1/(1 + jω/ω₀), ω₀ = 1/RC · **|H| = 1/√(1 + (ω/ω₀)²)**, **θ = −arctan(ω/ω₀)** (no lineal) · |H(ω₀)| = 0,707 (−3 dB). H depende solo del sistema, no de la entrada
-- **Sin distorsión:** |H| = K constante y θ(ω) = −ωt₀ (fase lineal) → g(t) = K f(t − t₀). **Retardo t₀ = −θ(ω)/ω**
-- **Distorsión de atenuación:** |H| distinto para cada armónico de la señal. **Distorsión de retardo o fase:** θ no lineal (cada armónico con un t₀ distinto)
-- Si el AB de la señal es mucho menor que el del sistema, hay poca distorsión. Si el AB de la señal es mayor que el del sistema, la salida sale fuertemente distorsionada
-- **dB:** 10·log₁₀(P₁/P₂) · dBm = 10·log(P/1 mW) → **P(mW) = 10^(dBm/10)** (0 dBm = 1 mW, 10 dBm = 10 mW, 20 dBm = 100 mW) · dBW = 10·log(P/1 W) · ganancia en amplitud 20·log₁₀|H|
-- Canal binario ideal: C = 2W
+$$\boxed{G(\omega) = H(\omega)\,F(\omega)}, \qquad H(\omega) = \lvert H(\omega)\rvert\,e^{j\theta(\omega)} \quad (\lvert H\rvert \text{ par},\ \theta \text{ impar})$$
+
+- **Respuesta a una senoide** (a cada armónico por separado, y se suma):
+
+$$A\cos(\omega_1 t) \;\longrightarrow\; A\,\lvert H(\omega_1)\rvert\cos\big(\omega_1 t + \theta(\omega_1)\big)$$
+
+- **Señal periódica:** $c'_n = c_n\,H(\omega_n)$ → $\lvert c'_n\rvert = \lvert c_n\rvert\,\lvert H(\omega_n)\rvert$, $\theta'_n = \theta_n + \theta(\omega_n)$
+- **Red RC** ($\omega_0 = 1/RC$):
+
+$$H(\omega) = \frac{1}{1 + j\omega RC} = \frac{1}{1 + j\omega/\omega_0}, \qquad \lvert H\rvert = \frac{1}{\sqrt{1 + (\omega/\omega_0)^2}}, \qquad \theta = -\arctan\frac{\omega}{\omega_0}\ \text{(no lineal)}$$
+
+  $\lvert H(\omega_0)\rvert = 0{,}707$ ($-3$ dB). **$H$ depende solo del sistema, no de la entrada.**
+- **Sin distorsión:** $\lvert H\rvert = K$ constante y $\theta(\omega) = -\omega t_0$ (fase lineal) → $g(t) = K f(t - t_0)$. **Retardo:** $t_0 = -\dfrac{\theta(\omega)}{\omega}$
+- **Distorsión de atenuación:** $\lvert H\rvert$ distinto para cada armónico. **Distorsión de retardo o fase:** $\theta$ no lineal (cada armónico con un $t_0$ distinto)
+- AB de la señal ≪ AB del sistema → poca distorsión. AB de la señal > AB del sistema → salida muy distorsionada
+- **Decibelios:**
+
+$$\text{dB} = 10\log_{10}\frac{P_1}{P_2}, \qquad \text{dBm} = 10\log_{10}\frac{P}{1\ \text{mW}} \;\Rightarrow\; \boxed{P\,(\text{mW}) = 10^{\text{dBm}/10}}, \qquad \text{dBW} = 10\log_{10}\frac{P}{1\ \text{W}}$$
+
+  $0$ dBm $= 1$ mW · $10$ dBm $= 10$ mW · $20$ dBm $= 100$ mW · ganancia en amplitud: $20\log_{10}\lvert H\rvert$
+- Canal binario ideal: $C = 2W$
 
 ---
 
 ## Tema 3: Medios de transmisión
 
-- **Atenuación (dB) = 10·log₁₀(P_recibida/P_enviada)** (sale negativa). −3 dB es la mitad de potencia; −6 dB, un cuarto
-- Ejemplo de cable: −3 dB cada 20 m → atenuación(x) = −3·x/20 dB
-- **Pérdida de retorno:** RL = 10·log₁₀(P_incidente/P_reflejada)
-- **S/N:** (S/N)_dB = 10·log₁₀(S/N) = S_dB − N_dB
-- **ACR-N (dB) = Atenuación_dB − NEXT_dB.** El **AB del cable** es la f a la que ACR-N = 0 dB (disminuye con la longitud)
+- **Atenuación:** $A_{\text{dB}} = 10\log_{10}\dfrac{P_{\text{recibida}}}{P_{\text{enviada}}}$ (sale negativa). $-3$ dB = mitad de potencia; $-6$ dB = un cuarto
+- Ejemplo de cable: $-3$ dB cada 20 m → $A(x) = -3\,\dfrac{x}{20}$ dB
+- **Pérdida de retorno:** $RL = 10\log_{10}\dfrac{P_{\text{incidente}}}{P_{\text{reflejada}}}$
+- **S/N:** $(S/N)_{\text{dB}} = 10\log_{10}(S/N) = S_{\text{dB}} - N_{\text{dB}}$
+- **ACR-N:** $\text{ACR-N}_{\text{dB}} = A_{\text{dB}} - \text{NEXT}_{\text{dB}}$. El **AB del cable** es la $f$ a la que ACR-N $= 0$ dB (baja con la longitud)
 - NEXT es siempre más fuerte que FEXT; ambos crecen con la longitud y la frecuencia
-- **Fibra:** reflexión total si n₁ > n₂ y φ > φc, con **sen φc = n₂/n₁**. Atenuación de 0,3 dB/km: mitad de potencia a 10 km
-- **Dispersión modal** (solo en multimodo): velocidad máxima ≈ (MHz·km)/distancia. La dispersión cromática depende de λ
-- **λ = c/f** · radio 30 MHz–1 GHz · microondas 1–300 GHz · infrarrojo 3·10¹¹–2·10¹⁴ Hz
+- **Fibra:** reflexión total si $n_1 > n_2$ y $\varphi > \varphi_c$, con $\mathrm{sen}\,\varphi_c = \dfrac{n_2}{n_1}$. Con $0{,}3$ dB/km, mitad de potencia a 10 km
+- **Dispersión modal** (solo multimodo): $v_{\max} \approx \dfrac{\text{MHz·km}}{\text{distancia}}$. La cromática depende de $\lambda$
+- $\lambda = c/f$ · radio 30 MHz–1 GHz · microondas 1–300 GHz · infrarrojo $3\cdot10^{11}$–$2\cdot10^{14}$ Hz
 
 ---
 
 ## Tema 4: Comunicación digital
 
 ### Muestreo, TDM y PCM
-- **Nyquist: f_c ≥ 2B** · f_N = 2B · T_N = 1/(2B) · T = 1/f_c (con varias señales, B = el mayor)
-- Si f_c < 2B, hay **aliasing**. La reconstrucción se hace con un filtro paso bajo
-- El espectro muestreado son réplicas de F en ±f_c, ±2f_c…
-- **TDM con N señales:** τ = T/N · AB ≈ 1/τ (multiplicado por N)
-- **Niveles:** M = (máx − mín)/Δ + 1, **redondeado por exceso a una potencia de n**
-- **M = nᵐ** (n = estados por pulso: 2 binario, 3 ternario, 4 cuaternario; m = pulsos por muestra)
-- **Duración del pulso: τ = T_s/(m·N)** · AB de la señal codificada ≈ 1/τ
-- **Capacidad del PCM/TDM: C = (m·N)·log₂n·f_s** (el log, **solo de n**) = log₂n/τ
-- **S/N de cuantización (apuntes): (S/N)_dB = 4,8 + 20·log₁₀ M**
-- Ejemplo de los apuntes: 10 canales, f_c = 8 kHz → T = 125 µs, τ = 12,5 µs (PAM: 80 kHz); 8 niveles → 3 bits → 4,2 µs → unos 240 kHz
+
+- **Nyquist:** $f_c \ge 2B$ · $f_N = 2B$ · $T_N = \dfrac{1}{2B}$ · $T = \dfrac{1}{f_c}$ (con varias señales, $B$ = el mayor)
+- Si $f_c < 2B$ hay **aliasing**. Reconstrucción con un filtro paso bajo
+- El espectro muestreado son réplicas de $F$ en $\pm f_c, \pm 2f_c, \dots$
+- **TDM con $N$ señales:** $\tau = T/N$ · AB $\approx 1/\tau$ (multiplicado por $N$)
+- **Niveles** (redondeado por exceso a una potencia de $n$):
+
+$$M = \frac{v_{\max} - v_{\min}}{\Delta} + 1, \qquad M = n^m$$
+
+  ($n$ = estados por pulso: 2 binario, 3 ternario, 4 cuaternario; $m$ = pulsos por muestra)
+- **Duración del pulso:** $\boxed{\tau = \dfrac{T_s}{m\,N}}$ · AB de la señal codificada $\approx 1/\tau$
+- **Capacidad del PCM/TDM** (el log, **solo de $n$**):
+
+$$\boxed{C = (m\,N)\,\log_2 n\; f_s = \frac{\log_2 n}{\tau}}$$
+
+- **S/N de cuantización (apuntes):** $(S/N)_{\text{dB}} = 4{,}8 + 20\log_{10} M$
+- Ejemplo de los apuntes: 10 canales, $f_c = 8$ kHz → $T = 125\ \mu$s, $\tau = 12{,}5\ \mu$s (PAM: 80 kHz); 8 niveles → 3 bits → $4{,}2\ \mu$s → unos 240 kHz
 
 ### Velocidades y capacidad
-- **Velocidad de modulación: V_m = 1/τ (baudios)** · RZ tiene el doble de baudios que NRZ, con los mismos bps
-- **Velocidad de transmisión: V_t = V_m · log₂ n = log₂ n / τ (bps)**
-- V_t > V_td > V_rtd · **V_rtd = ε · V_td**
-- **Nyquist (canal ideal): C = 2W·log₂ n** → W = C/(2·log₂ n)
-- **Shannon (canal real): C = W·log₂(1 + S/N)**, con S/N **lineal** = 10^{(S/N)dB/10}
-- Ejemplo ADSL: 40 dB → 10⁴; W = 2,2 MHz → C ≈ 29,2 Mbps
+
+- **Velocidad de modulación:** $V_m = \dfrac{1}{\tau}$ (baudios) · RZ tiene el doble de baudios que NRZ, con los mismos bps
+- **Velocidad de transmisión:** $V_t = V_m\log_2 n = \dfrac{\log_2 n}{\tau}$ (bps)
+- $V_t > V_{td} > V_{rtd}$ · $V_{rtd} = \varepsilon\,V_{td}$
+- **Nyquist (canal ideal):** $C = 2W\log_2 n \;\Rightarrow\; W = \dfrac{C}{2\log_2 n}$
+- **Shannon (canal real):** $C = W\log_2\!\left(1 + \dfrac{S}{N}\right)$, con $S/N$ **lineal** $= 10^{(S/N)_{\text{dB}}/10}$
+- Ejemplo ADSL: 40 dB → $10^4$; $W = 2{,}2$ MHz → $C \approx 29{,}2$ Mbps
 
 ### Códigos de línea (resumen)
+
 | Código | Regla | DC | Sincronismo | Detecta errores |
 |---|---|---|---|---|
-| Unipolar NRZ | 1 = +V, 0 = 0 | Sí | Mala | No |
-| Polar NRZ | 1 = +V, 0 = −V | Menor | Mala | No |
-| AMI (bipolar NRZ) | 0 = 0, 1 = ±V alternos | ≈ 0 | Buena en los 1 | Sí (violación) |
+| Unipolar NRZ | 1 = $+V$, 0 = 0 | Sí | Mala | No |
+| Polar NRZ | 1 = $+V$, 0 = $-V$ | Menor | Mala | No |
+| AMI (bipolar NRZ) | 0 = 0, 1 = $\pm V$ alternos | ≈ 0 | Buena en los 1 | Sí (violación) |
 | Polar RZ | Pulso que vuelve a 0 a mitad del bit | Menor | Buena | No (más AB) |
 | Manchester | 1 = subida a mitad, 0 = bajada a mitad | Polar ≈ 0 | Reloj incluido | No (más AB) |
-| Manchester diferencial | 0 = transición al inicio, 1 = sin transición; siempre transición a mitad | Polar ≈ 0 | Sí | Inmune a la inversión |
+| Manchester diferencial | 0 = transición al inicio, 1 = sin ella; siempre transición a mitad | Polar ≈ 0 | Sí | Inmune a la inversión |
 | NRZ-I | 1 = cambio de estado, 0 = sin cambio | | | Inmune a la inversión |
 | PAM4 / PAM16 | 2 / 4 bits por símbolo | | | Más sensibles al ruido |
 | 4B3T | 4 bits → 3 símbolos ternarios | Controlada | Sí | AB −25 % |
@@ -122,17 +165,25 @@ Las fórmulas siguen **la convención del material del curso**. Entre paréntesi
 **Asíncrona:** START + 8 bits de datos + paridad + 1-2 STOP, poco eficiente. **Síncrona:** bloques de unos 1500 B, con el reloj en la codificación (Manchester); más eficiente.
 
 ### Tema 5: modulación (canales analógicos)
-- **AM / ASK / OOK:** s(t) = m(t)·cos(ωc t) → **S(ω) = ½[M(ω − ωc) + M(ω + ωc)]** (×A si la portadora tiene amplitud A). **El AB se duplica:** 2πB → 4πB
-- **cos A·cos B = ½[cos(B − A) + cos(B + A)]** · **cos²A = ½[1 + cos 2A]**
-- **Demodulación síncrona:** × cos(ωc t) **igual y en fase** → ½f(t) + parte en 2ωc → paso bajo → ×2. Sincronismo: portadora piloto o PLL
+
+- **AM / ASK / OOK** ($\times A$ si la portadora tiene amplitud $A$; **el AB se duplica**: $2\pi B \to 4\pi B$):
+
+$$s(t) = m(t)\cos(\omega_c t) \;\longrightarrow\; \boxed{S(\omega) = \tfrac12\left[M(\omega - \omega_c) + M(\omega + \omega_c)\right]}$$
+
+- **Trigonometría:**
+
+$$\cos A\cos B = \tfrac12\left[\cos(B - A) + \cos(B + A)\right], \qquad \cos^2 A = \tfrac12\left[1 + \cos 2A\right]$$
+
+- **Demodulación síncrona:** $\times\cos(\omega_c t)$ **igual y en fase** → $\tfrac12 f(t)$ + parte en $2\omega_c$ → paso bajo → $\times 2$. Sincronismo: portadora piloto o PLL
 - **Envolvente:** no lineal + paso bajo, barata; **no sirve para FSK ni PSK**
 - ASK: amplitud · OOK: 0 = sin portadora · FSK: frecuencia · PSK: fase (BPSK 0°/180°; DPSK respecto al símbolo anterior) · **QAM:** dos portadoras a 90°; 16-QAM = 4 bits/símbolo
-- λ = c/f (antena ∝ λ) · FM: 88-108 MHz, 100 canales de 180 kHz + 20 kHz de guarda · TV: 8 MHz por canal
+- $\lambda = c/f$ (antena $\propto \lambda$) · FM: 88-108 MHz, 100 canales de 180 kHz + 20 kHz de guarda · TV: 8 MHz por canal
 
 ---
 
 ## Tema 6: Seminario de audio
-- Señal **no estacionaria** (música, voz) → **STFT/espectrograma**: Fourier por ventanas de longitud L, solapadas **al menos el 50 %**
+
+- Señal **no estacionaria** (música, voz) → **STFT/espectrograma**: Fourier por ventanas de longitud $L$, solapadas **al menos el 50 %**
 - **Fuga espectral:** la ventana rectangular corta de golpe → discontinuidades → lóbulos laterales altos (sinc). **Hamming** atenúa los extremos → menos fuga
 - **Gabor:** ventana **corta** → buena resolución en **tiempo**, mala en frecuencia; ventana **larga** → al revés
 - Impulso → espectro plano (excita todas las frecuencias) · Huella digital = constelación de picos del espectrograma · Chirp ascendente = línea que sube
@@ -140,12 +191,14 @@ Las fórmulas siguen **la convención del material del curso**. Entre paréntesi
 ---
 
 ## ⚠️ Lo que más se falla (repásalo antes de entrar)
+
 - **Paréntesis:** `f = w/(2*pi)` · `tau = Ts/(m*N)` · `M = (vmax - vmin)/delta + 1` · comparación entre paréntesis: `V*(abs(t) <= tau/2)`
-- **Síntesis:** en la exponencial va **t**; t₀ solo dentro de cₙ (e^{−jωₙt₀}). Inicializa antes de acumular y el 1/T fuera del bucle. `zeros(1, 2*m+1)`. Funciones locales **al final**
-- **Manchester polar:** **el 1 sube (−/+), el 0 baja (+/−)**; cada casilla, un + y un −. **AMI = bipolar NRZ**
-- **±A con la misma portadora = PSK** (no ASK). F_OOK = (A/2)[F(ω−ωc) + F(ω+ωc)]
-- **Conmutación:** circuitos = camino dedicado · mensajes = cada nodo almacena el mensaje entero · paquetes = trozos por rutas distintas
+- **Síntesis:** en la exponencial va **$t$**; $t_0$ solo dentro de $c_n$ ($e^{-j\omega_n t_0}$). Inicializa antes de acumular y el $1/T$ fuera del bucle. `zeros(1, 2*m+1)`. Funciones locales **al final**
+- **Manchester polar:** **el 1 sube ($-/+$), el 0 baja ($+/-$)**; cada casilla, un $+$ y un $-$. **AMI = bipolar NRZ**
+- **$\pm A$ con la misma portadora = PSK** (no ASK). $F_{\text{OOK}}(\omega) = \dfrac{A}{2}\left[F(\omega-\omega_c) + F(\omega+\omega_c)\right]$
+- **Conmutación:** circuitos = camino dedicado · mensajes = cada nodo almacena el mensaje entero y lo reenvía · paquetes = trozos por rutas distintas
 - **Asíncrona** = START + datos + paridad + STOP por carácter · **Síncrona** = bloques con STX/ETX
-- Cifrado y compresión = **presentación** · 16-QAM = **4 bits** · AB del cable: **ACR-N = 0 dB** · dBm respecto a **1 mW**
-- **RC:** distorsión de **atenuación y de fase** (−arctan no es lineal)
-- **FDM:** altura de la copia = factor × altura original · bandas de dónde a dónde, con unidades · sigue la señal etapa por etapa · **el solape no se arregla en el receptor**
+- Cifrado y compresión = **presentación** · 16-QAM = **4 bits** · AB del cable: **ACR-N = 0 dB** · **dBm respecto a 1 mW**
+- **$H(\omega)$ es única para cada sistema y no depende de la entrada**
+- **RC:** distorsión de **atenuación y de fase** ($-\arctan$ no es lineal)
+- **FDM:** altura de la copia = factor × altura original · bandas de dónde a dónde, con unidades · sigue la señal etapa por etapa (sin saltarte el pasa banda) · **el solape no se arregla en el receptor**
