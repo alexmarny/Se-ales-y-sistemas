@@ -16,10 +16,10 @@ $$e^{jx} = \cos x + j\thinspace\mathrm{sen}\thinspace x, \qquad \cos x = \frac{e
 
 ### Serie de Fourier (señales periódicas, periodo $T$)
 
-- $\omega_n = \dfrac{2\pi n}{T}$ (separación entre armónicos: $2\pi/T$)
-- **Compleja** (¡$c_n$ sin $1/T$!):
+- $\omega_n = \dfrac{2\pi n}{T}$ (separación entre armónicos: $\tfrac{2\pi}{T}$)
+- **Compleja** (¡$c_n$ sin $\tfrac{1}{T}$!):
 
-$$f(t) = \frac{1}{T}\sum_{n=-\infty}^{\infty} c_n\thinspace e^{j\omega_n t}, \qquad \boxed{c_n = \int_{-T/2}^{T/2} f(t)\thinspace e^{-j\omega_n t}\thinspace dt}$$
+$$f(t) = \frac{1}{T}\sum_{n=-\infty}^{\infty} c_n\thinspace e^{j\omega_n t}, \qquad \boxed{c_n = \int_{-\frac{T}{2}}^{\frac{T}{2}} f(t)\thinspace e^{-j\omega_n t}\thinspace dt}$$
 
 - **Trigonométrica:**
 
@@ -38,10 +38,10 @@ $$P = \sum_{n=-\infty}^{\infty}\left\lvert\frac{c_n}{T}\right\rvert^2$$
 
 ### Tren de pulsos rectangulares ($V$, $\tau$, $T$, centrado)
 
-$$\boxed{c_n = V\tau\thinspace\frac{\mathrm{sen}(\omega_n\tau/2)}{\omega_n\tau/2} = V\tau\thinspace\mathrm{sinc}\negthinspace\left(\frac{\omega_n\tau}{2}\right)}, \qquad c_0 = V\tau, \qquad \text{continua} = \frac{V\tau}{T}$$
+$$\boxed{c_n = V\tau\thinspace\frac{\mathrm{sen}\left(\frac{\omega_n\tau}{2}\right)}{\frac{\omega_n\tau}{2}} = V\tau\thinspace\mathrm{sinc}\negthinspace\left(\frac{\omega_n\tau}{2}\right)}, \qquad c_0 = V\tau, \qquad \text{continua} = \frac{V\tau}{T}$$
 
 - **Ancho de banda (primer cero):** $\omega_{AB} = \dfrac{2\pi}{\tau}$ rad/s, $f_{AB} = \dfrac{1}{\tau}$ Hz
-- Si $T/\tau = k$ es entero, se anulan los armónicos $n = k, 2k, 3k, \dots$
+- Si $\tfrac{T}{\tau} = k$ es entero, se anulan los armónicos $n = k, 2k, 3k, \dots$
 - $\tau$ pequeño → AB grande (relación inversa). $T$ grande → armónicos más juntos (tiende a continuo)
 - Fase: $0$ si $c_n > 0$ y $\pm\pi$ si $c_n < 0$
 - **Tren triangular (base $2\tau$):** $c_n = V\tau\thinspace\mathrm{sinc}^2\negthinspace\left(\dfrac{\omega_n\tau}{2}\right)$
@@ -55,16 +55,16 @@ $$\boxed{c_n = V\tau\thinspace\frac{\mathrm{sen}(\omega_n\tau/2)}{\omega_n\tau/2
 
 $$\boxed{F(\omega) = \int_{-\infty}^{\infty} f(t)\thinspace e^{-j\omega t}\thinspace dt}, \qquad f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\thinspace e^{j\omega t}\thinspace d\omega$$
 
-- **Pulso rectangular ($V$, $\tau$):** $F(\omega) = V\tau\thinspace\dfrac{\mathrm{sen}(\omega\tau/2)}{\omega\tau/2}$ · $F(0) = V\tau$ = área · $\omega_{AB} = \dfrac{2\pi}{\tau}$
-- **Triángulo (base $-\tau \dots \tau$, pico $V$):** $F(\omega) = V\tau\left[\dfrac{\mathrm{sen}(\omega\tau/2)}{\omega\tau/2}\right]^2$
-- **Pulso cosenoidal:** $F(\omega) = \dfrac{2V\tau}{\pi}\cdot\dfrac{\cos(\omega\tau/2)}{1 - (\omega\tau/\pi)^2}$
-- **Gaussiana:** $V e^{-t^2/2\tau^2} \thickspace\longrightarrow\thickspace \sqrt{2\pi}\thinspace V\tau\thinspace e^{-\tau^2\omega^2/2}$
+- **Pulso rectangular ($V$, $\tau$):** $F(\omega) = V\tau\thinspace\dfrac{\mathrm{sen}\left(\frac{\omega\tau}{2}\right)}{\frac{\omega\tau}{2}}$ · $F(0) = V\tau$ = área · $\omega_{AB} = \dfrac{2\pi}{\tau}$
+- **Triángulo (base $-\tau \dots \tau$, pico $V$):** $F(\omega) = V\tau\left[\dfrac{\mathrm{sen}\left(\frac{\omega\tau}{2}\right)}{\frac{\omega\tau}{2}}\right]^2$
+- **Pulso cosenoidal:** $F(\omega) = \dfrac{2V\tau}{\pi}\cdot\dfrac{\cos\left(\frac{\omega\tau}{2}\right)}{1 - \left(\frac{\omega\tau}{\pi}\right)^2}$
+- **Gaussiana:** $V e^{-\frac{t^2}{2\tau^2}} \thickspace\longrightarrow\thickspace \sqrt{2\pi}\thinspace V\tau\thinspace e^{-\frac{\tau^2\omega^2}{2}}$
 - **Atajo:** $F(\omega)$ = el $c_n$ de la versión periódica cambiando $\omega_n$ por $\omega$
 
 | Propiedad | $f(t)$ | $F(\omega)$ |
 |---|---|---|
 | Linealidad | $a f_1 + b f_2$ | $a F_1 + b F_2$ |
-| Escalado | $f(t/a)$ | $a\thinspace F(a\omega)$ |
+| Escalado | $f\left(\tfrac{t}{a}\right)$ | $a\thinspace F(a\omega)$ |
 | Derivada | $\dfrac{df}{dt}$ | $j\omega\thinspace F(\omega)$ |
 | Integral | $\displaystyle\int f\thinspace dt$ | $\dfrac{F(\omega)}{j\omega}$ |
 | Desplazamiento en el tiempo | $f(t - t_0)$ | $e^{-j\omega t_0}\thinspace F(\omega)$ |
@@ -86,9 +86,9 @@ $$\boxed{G(\omega) = H(\omega)\thinspace F(\omega)}, \qquad H(\omega) = \lvert H
 $$A\cos(\omega_1 t) \thickspace\longrightarrow\thickspace A\thinspace\lvert H(\omega_1)\rvert\cos\big(\omega_1 t + \theta(\omega_1)\big)$$
 
 - **Señal periódica:** $c'_n = c_n\thinspace H(\omega_n)$ → $\lvert c'_n\rvert = \lvert c_n\rvert\thinspace\lvert H(\omega_n)\rvert$, $\theta'_n = \theta_n + \theta(\omega_n)$
-- **Red RC** ($\omega_0 = 1/RC$):
+- **Red RC** ($\omega_0 = \tfrac{1}{RC}$):
 
-$$H(\omega) = \frac{1}{1 + j\omega RC} = \frac{1}{1 + j\omega/\omega_0}, \qquad \lvert H\rvert = \frac{1}{\sqrt{1 + (\omega/\omega_0)^2}}, \qquad \theta = -\arctan\frac{\omega}{\omega_0}~\text{(no lineal)}$$
+$$H(\omega) = \frac{1}{1 + j\omega RC} = \frac{1}{1 + j\frac{\omega}{\omega_0}}, \qquad \lvert H\rvert = \frac{1}{\sqrt{1 + \left(\frac{\omega}{\omega_0}\right)^2}}, \qquad \theta = -\arctan\frac{\omega}{\omega_0}~\text{(no lineal)}$$
 
   $\lvert H(\omega_0)\rvert = 0{,}707$ ($-3$ dB). **$H$ depende solo del sistema, no de la entrada.**
 - **Sin distorsión:** $\lvert H\rvert = K$ constante y $\theta(\omega) = -\omega t_0$ (fase lineal) → $g(t) = K f(t - t_0)$. **Retardo:** $t_0 = -\dfrac{\theta(\omega)}{\omega}$
@@ -96,7 +96,7 @@ $$H(\omega) = \frac{1}{1 + j\omega RC} = \frac{1}{1 + j\omega/\omega_0}, \qquad 
 - AB de la señal ≪ AB del sistema → poca distorsión. AB de la señal > AB del sistema → salida muy distorsionada
 - **Decibelios:**
 
-$$\text{dB} = 10\log_{10}\frac{P_1}{P_2}, \qquad \text{dBm} = 10\log_{10}\frac{P}{1~\text{mW}} \thickspace\Rightarrow\thickspace \boxed{P\thinspace(\text{mW}) = 10^{\text{dBm}/10}}, \qquad \text{dBW} = 10\log_{10}\frac{P}{1~\text{W}}$$
+$$\text{dB} = 10\log_{10}\frac{P_1}{P_2}, \qquad \text{dBm} = 10\log_{10}\frac{P}{1~\text{mW}} \thickspace\Rightarrow\thickspace \boxed{P\thinspace(\text{mW}) = 10^{\frac{\text{dBm}}{10}}}, \qquad \text{dBW} = 10\log_{10}\frac{P}{1~\text{W}}$$
 
   $0$ dBm $= 1$ mW · $10$ dBm $= 10$ mW · $20$ dBm $= 100$ mW · ganancia en amplitud: $20\log_{10}\lvert H\rvert$
 - Canal binario ideal: $C = 2W$
@@ -108,12 +108,12 @@ $$\text{dB} = 10\log_{10}\frac{P_1}{P_2}, \qquad \text{dBm} = 10\log_{10}\frac{P
 - **Atenuación:** $A_{\text{dB}} = 10\log_{10}\dfrac{P_{\text{recibida}}}{P_{\text{enviada}}}$ (sale negativa). $-3$ dB = mitad de potencia; $-6$ dB = un cuarto
 - Ejemplo de cable: $-3$ dB cada 20 m → $A(x) = -3\thinspace\dfrac{x}{20}$ dB
 - **Pérdida de retorno:** $RL = 10\log_{10}\dfrac{P_{\text{incidente}}}{P_{\text{reflejada}}}$
-- **S/N:** $(S/N)_{\text{dB}} = 10\log_{10}(S/N) = S_{\text{dB}} - N_{\text{dB}}$
+- **S/N:** $\left(\tfrac{S}{N}\right)_{\text{dB}} = 10\log_{10}\tfrac{S}{N} = S_{\text{dB}} - N_{\text{dB}}$
 - **ACR-N:** $\text{ACR-N}_{\text{dB}} = A_{\text{dB}} - \text{NEXT}_{\text{dB}}$. El **AB del cable** es la $f$ a la que ACR-N $= 0$ dB (baja con la longitud)
 - NEXT es siempre más fuerte que FEXT; ambos crecen con la longitud y la frecuencia
 - **Fibra:** reflexión total si $n_1 > n_2$ y $\varphi > \varphi_c$, con $\mathrm{sen}\thinspace\varphi_c = \dfrac{n_2}{n_1}$. Con $0{,}3$ dB/km, mitad de potencia a 10 km
 - **Dispersión modal** (solo multimodo): $v_{\max} \approx \dfrac{\text{MHz·km}}{\text{distancia}}$. La cromática depende de $\lambda$
-- $\lambda = c/f$ · radio 30 MHz–1 GHz · microondas 1–300 GHz · infrarrojo $3\cdot10^{11}$–$2\cdot10^{14}$ Hz
+- $\lambda = \tfrac{c}{f}$ · radio 30 MHz–1 GHz · microondas 1–300 GHz · infrarrojo $3\cdot10^{11}$–$2\cdot10^{14}$ Hz
 
 ---
 
@@ -124,18 +124,18 @@ $$\text{dB} = 10\log_{10}\frac{P_1}{P_2}, \qquad \text{dBm} = 10\log_{10}\frac{P
 - **Nyquist:** $f_c \ge 2B$ · $f_N = 2B$ · $T_N = \dfrac{1}{2B}$ · $T = \dfrac{1}{f_c}$ (con varias señales, $B$ = el mayor)
 - Si $f_c < 2B$ hay **aliasing**. Reconstrucción con un filtro paso bajo
 - El espectro muestreado son réplicas de $F$ en $\pm f_c, \pm 2f_c, \dots$
-- **TDM con $N$ señales:** $\tau = T/N$ · AB $\approx 1/\tau$ (multiplicado por $N$)
+- **TDM con $N$ señales:** $\tau = \tfrac{T}{N}$ · AB $\approx \tfrac{1}{\tau}$ (multiplicado por $N$)
 - **Niveles** (redondeado por exceso a una potencia de $n$):
 
 $$M = \frac{v_{\max} - v_{\min}}{\Delta} + 1, \qquad M = n^m$$
 
   ($n$ = estados por pulso: 2 binario, 3 ternario, 4 cuaternario; $m$ = pulsos por muestra)
-- **Duración del pulso:** $\boxed{\tau = \dfrac{T_s}{m\thinspace N}}$ · AB de la señal codificada $\approx 1/\tau$
+- **Duración del pulso:** $\boxed{\tau = \dfrac{T_s}{m\thinspace N}}$ · AB de la señal codificada $\approx \tfrac{1}{\tau}$
 - **Capacidad del PCM/TDM** (el log, **solo de $n$**):
 
 $$\boxed{C = (m\thinspace N)\thinspace\log_2 n\thickspace f_s = \frac{\log_2 n}{\tau}}$$
 
-- **S/N de cuantización (apuntes):** $(S/N)_{\text{dB}} = 4{,}8 + 20\log_{10} M$
+- **S/N de cuantización (apuntes):** $\left(\tfrac{S}{N}\right)_{\text{dB}} = 4{,}8 + 20\log_{10} M$
 - Ejemplo de los apuntes: 10 canales, $f_c = 8$ kHz → $T = 125~\mu$s, $\tau = 12{,}5~\mu$s (PAM: 80 kHz); 8 niveles → 3 bits → $4{,}2~\mu$s → unos 240 kHz
 
 ### Velocidades y capacidad
@@ -144,7 +144,7 @@ $$\boxed{C = (m\thinspace N)\thinspace\log_2 n\thickspace f_s = \frac{\log_2 n}{
 - **Velocidad de transmisión:** $V_t = V_m\log_2 n = \dfrac{\log_2 n}{\tau}$ (bps)
 - $V_t > V_{td} > V_{rtd}$ · $V_{rtd} = \varepsilon\thinspace V_{td}$
 - **Nyquist (canal ideal):** $C = 2W\log_2 n \thickspace\Rightarrow\thickspace W = \dfrac{C}{2\log_2 n}$
-- **Shannon (canal real):** $C = W\log_2\negthinspace\left(1 + \dfrac{S}{N}\right)$, con $S/N$ **lineal** $= 10^{(S/N)_{\text{dB}}/10}$
+- **Shannon (canal real):** $C = W\log_2\negthinspace\left(1 + \dfrac{S}{N}\right)$, con $\tfrac{S}{N}$ **lineal** $= 10^{\frac{1}{10}\left(\frac{S}{N}\right)_{\text{dB}}}$
 - Ejemplo ADSL: 40 dB → $10^4$; $W = 2{,}2$ MHz → $C \approx 29{,}2$ Mbps
 
 ### Códigos de línea (resumen)
@@ -177,7 +177,7 @@ $$\cos A\cos B = \tfrac12\left[\cos(B - A) + \cos(B + A)\right], \qquad \cos^2 A
 - **Demodulación síncrona:** $\times\cos(\omega_c t)$ **igual y en fase** → $\tfrac12 f(t)$ + parte en $2\omega_c$ → paso bajo → $\times 2$. Sincronismo: portadora piloto o PLL
 - **Envolvente:** no lineal + paso bajo, barata; **no sirve para FSK ni PSK**
 - ASK: amplitud · OOK: 0 = sin portadora · FSK: frecuencia · PSK: fase (BPSK 0°/180°; DPSK respecto al símbolo anterior) · **QAM:** dos portadoras a 90°; 16-QAM = 4 bits/símbolo
-- $\lambda = c/f$ (antena $\propto \lambda$) · FM: 88-108 MHz, 100 canales de 180 kHz + 20 kHz de guarda · TV: 8 MHz por canal
+- $\lambda = \tfrac{c}{f}$ (antena $\propto \lambda$) · FM: 88-108 MHz, 100 canales de 180 kHz + 20 kHz de guarda · TV: 8 MHz por canal
 
 ---
 
@@ -193,8 +193,8 @@ $$\cos A\cos B = \tfrac12\left[\cos(B - A) + \cos(B + A)\right], \qquad \cos^2 A
 ## ⚠️ Lo que más se falla (repásalo antes de entrar)
 
 - **Paréntesis:** `f = w/(2*pi)` · `tau = Ts/(m*N)` · `M = (vmax - vmin)/delta + 1` · comparación entre paréntesis: `V*(abs(t) <= tau/2)`
-- **Síntesis:** en la exponencial va **$t$**; $t_0$ solo dentro de $c_n$ ($e^{-j\omega_n t_0}$). Inicializa antes de acumular y el $1/T$ fuera del bucle. `zeros(1, 2*m+1)`. Funciones locales **al final**
-- **Manchester polar:** **el 1 sube ($-/+$), el 0 baja ($+/-$)**; cada casilla, un $+$ y un $-$. **AMI = bipolar NRZ**
+- **Síntesis:** en la exponencial va **$t$**; $t_0$ solo dentro de $c_n$ ($e^{-j\omega_n t_0}$). Inicializa antes de acumular y el $\tfrac{1}{T}$ fuera del bucle. `zeros(1, 2*m+1)`. Funciones locales **al final**
+- **Manchester polar:** **el 1 sube ($-~+$), el 0 baja ($+~-$)**; cada casilla, un $+$ y un $-$. **AMI = bipolar NRZ**
 - **$\pm A$ con la misma portadora = PSK** (no ASK). $F_{\text{OOK}}(\omega) = \dfrac{A}{2}\left[F(\omega-\omega_c) + F(\omega+\omega_c)\right]$
 - **Conmutación:** circuitos = camino dedicado · mensajes = cada nodo almacena el mensaje entero y lo reenvía · paquetes = trozos por rutas distintas
 - **Asíncrona** = START + datos + paridad + STOP por carácter · **Síncrona** = bloques con STX/ETX
