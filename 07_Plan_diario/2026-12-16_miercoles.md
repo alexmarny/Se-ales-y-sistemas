@@ -4,7 +4,7 @@
 
 | Orden | Bloque | Qué | Tiempo | Estado |
 |---|---|---|---|---|
-| 0 | 📄 Formulario | Leer [`FORMULARIO.md`](../FORMULARIO.md) entero (sobre todo «Lo que más se falla») | 20' | ⬜ |
+| 0 | 📄 Formulario | Leer [`FORMULARIO.md`](../FORMULARIO.md) entero (sobre todo «Lo que más se falla») | 20' | ✅ |
 | 1 | 🧮 Problemas tipo | E1-E7, sin mirar y con el formulario al lado | 7 × 15-20' | ⬜ |
 | 2 | 📝 Test | Falladas (`/test-menu` con `--incluir 5,11,46,60,77,100,105`), unas 20 preguntas | 15' | ⬜ |
 | 3 | 🧠 Errores | Lista de errores del [registro del martes](2026-12-15_martes.md), en voz alta | 15' | ⬜ |
@@ -14,6 +14,8 @@
 
 ### Registro del miércoles
 *(se rellena al terminar cada bloque)*
+- **Empieza a las 18:56.**
+- **Bloque 0 ✅ (19:30):** formulario reescrito en LaTeX (sin `\,` ni `/` dentro de las fórmulas, que rompían el visor) y leído.
 
 ---
 
