@@ -5,8 +5,8 @@
 | Orden | Bloque | Qué | Tiempo | Estado |
 |---|---|---|---|---|
 | 0 | 📄 Formulario | Leer [`FORMULARIO.md`](../FORMULARIO.md) entero (sobre todo «Lo que más se falla») | 20' | ✅ |
-| 1 | 🧮 Problemas tipo | E1-E7, sin mirar y con el formulario al lado | 7 × 15-20' | ⬜ |
-| 2 | 📝 Test | Falladas (`/test-menu` con `--incluir 5,11,46,60,77,100,105`), unas 20 preguntas | 15' | ⬜ |
+| 1 | 🧮 Problemas tipo | E1-E7, sin mirar y con el formulario al lado | 7 × 15-20' | ⚠️ E1-E6 (E4-E6 con solución pedida); E7 saltado |
+| 2 | 📝 Test | Falladas (`/test-menu` con `--incluir 5,11,46,60,77,100,105`), unas 20 preguntas | 15' | ✅ 20/20 |
 | 3 | 🧠 Errores | Lista de errores del [registro del martes](2026-12-15_martes.md), en voz alta | 15' | ⬜ |
 | 4 | 💻 De memoria | El bucle de síntesis del tren por RC y la llamada a `spectrogram` | 10' | ⬜ |
 
@@ -22,7 +22,8 @@
 - **E4 (21:20):** ⚠️ **pidió la solución resuelta** sin dar respuestas propias; se le dio completa. Queda pendiente comprobar que la entiende (ver respuesta a la comprobación). Comprobación: 4·cos(2t) → amplitud 4/√5 ≈ 1,79 y fase −arctan 2 ✅.
 - **E5:** fN = 1400 Hz ✅ (⚠️ justificó B = 700 con «primer criterio, paso por 0»: es la f más alta de la señal). ❌ **T_N = 1,4 ms** (es 1/1400 ≈ 0,714 ms). b) 700 → 300 Hz, no se reconstruye ✅. c) ⚠️ **pidió la resolución completa** sin intentarlo; se le dio desarrollada como en el examen. Comprobación: fs = 1200 → aliasing, 700 cae en 500 Hz ✅. Pidió los cálculos y la gráfica del espectro a fs = 1000 (se le dio en texto).
 - **E6 (≈21:45):** ⚠️ **pidió la solución resuelta** sin intentarlo; se le dio y una comprobación (pendiente de respuesta).
-- **23:05:** se le propuso recortar (E7 y bloque 4) para dormir antes; **decide no recortar nada**.
+- **23:05:** se le propuso recortar (E7 y bloque 4) para dormir antes; **decide no recortar nada**. Luego pide pasar al bloque 2: **se salta la comprobación del E6 y el E7 (FDM)**.
+- **Bloque 2 · Test de 20 (barajadas; banco: 41 100 28 86 69 11 111 5 33 46 75 104 60 91 20 31 105 57 77 74): 20/20 (100 %) ✅.** Todas las falladas bien: P5, P11, P46, **P60 (por fin)**, P77, P100 y P105.
 - **E2:** a) T = π, ω₁ = 2, n = 0, ±1, ±3 ✅ (primero dijo «dos armónicos, el 1.º y el 2.º»). c₀ = π, c₁ = 2π·e^{jπ/3}, c₃ = π·e^{−jπ/2} ✅. ❌ **c₋₁ = c₁ «por ser coseno»** (es el conjugado, 2π·e^{−jπ/3}); no dio c₋₃. ❌ θ₁ = π/2 en la tabla (es π/3); θ₃ como 3π/2 (mejor −π/2, para ver la fase impar); sin los n negativos. ❌ **Parseval = 1 + 4 + 1 = 6** (no sumó n y −n: es 1 + 2·4 + 2·1 = 11) y le puso W.
 
 ---
