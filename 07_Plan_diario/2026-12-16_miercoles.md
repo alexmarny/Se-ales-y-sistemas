@@ -17,6 +17,7 @@
 - **Empieza a las 18:56.**
 - **Bloque 0 ✅ (19:30):** formulario reescrito en LaTeX (sin `\,` ni `/` dentro de las fórmulas, que rompían el visor) y leído.
 - **E1 ✅:** cₙ = 2·sen(nπ/4)/(nπ/4) (⚠️ sin simplificar a 8·sen(nπ/4)/(nπ)), c₀ = 2, continua 0,5, AB 2π rad/s = 1 Hz, n múltiplos de 4, c₂ = 4/π, A₂ = 2/π. ⚠️ Escribió «w2 = 2π/4 = π/2» (ω₂ = π; π/2 es el argumento ω₂τ/2). ⚠️ No explicó bien por qué c₂ ≠ A₂ (la amplitud junta n y −n, ×2, y lleva el 1/T).
+- **E2:** a) T = π, ω₁ = 2, n = 0, ±1, ±3 ✅ (primero dijo «dos armónicos, 1.º y 2.º»: n = ω/ω₁). c₀ = π, c₁ = 2π·e^{jπ/3}, c₋₁ = 2π·e^{−jπ/3} ✅, |cₙ| ✅, P = 11 ✅. ❌ Añadió «= 2π·e^{j7π/3}» (7π/3 ≡ π/3; sería 5π/3). ❌ «c₃ = π·e^{−jπ/2} = π·e^{jπ/2}» (son conjugados, no iguales). ⚠️ θ±₃ = ±3π/2 (equivale, pero se da en (−π, π]: θ₃ = −π/2). ⚠️ Sin forma binómica (c₃ = −jπ) y sin comprobar Parseval con las amplitudes.
 - **E2:** a) T = π, ω₁ = 2, n = 0, ±1, ±3 ✅ (primero dijo «dos armónicos, el 1.º y el 2.º»). c₀ = π, c₁ = 2π·e^{jπ/3}, c₃ = π·e^{−jπ/2} ✅. ❌ **c₋₁ = c₁ «por ser coseno»** (es el conjugado, 2π·e^{−jπ/3}); no dio c₋₃. ❌ θ₁ = π/2 en la tabla (es π/3); θ₃ como 3π/2 (mejor −π/2, para ver la fase impar); sin los n negativos. ❌ **Parseval = 1 + 4 + 1 = 6** (no sumó n y −n: es 1 + 2·4 + 2·1 = 11) y le puso W.
 
 ---
